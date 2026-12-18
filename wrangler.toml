@@ -1,0 +1,44 @@
+# Barnacle & Bone — Cloudflare Pages + Functions + D1
+#
+# One-time setup:
+#   1. npx wrangler d1 create barnacle-bone-db        -> paste database_id below
+#   2. npx wrangler d1 execute barnacle-bone-db --remote --file=./schema.sql
+#   3. npx wrangler pages secret put GOOGLE_CLIENT_ID  --project-name barnacle-and-bone
+#   4. npx wrangler pages secret put RESEND_API_KEY    --project-name barnacle-and-bone   (booking + reset emails)
+#   5. npx wrangler pages secret put OWNER_SETUP_TOKEN --project-name barnacle-and-bone   (long random string)
+#      -> on /owner open "First-time owner setup", create the owner login with that token,
+#         then delete the secret:  npx wrangler pages secret delete OWNER_SETUP_TOKEN --project-name barnacle-and-bone
+#
+# Google Cloud Console -> APIs & Services -> Credentials -> OAuth 2.0 Client (Web application):
+#   AUTHORIZED JAVASCRIPT ORIGINS:
+#     - https://barnacle-and-bone.pages.dev
+#     - https://preview-v1.barnacle-and-bone.pages.dev
+#   AUTHORIZED REDIRECT URIS:
+
+#     - https://barnacle-and-bone.pages.dev/owner
+#     - https://barnacle-and-bone.pages.dev/account
+#     - https://preview-v1.barnacle-and-bone.pages.dev/owner
+#     - https://preview-v1.barnacle-and-bone.pages.dev/account
+#   (The site uses Google Identity Services popup mode, which validates the JavaScript
+#    origins; the redirect URIs are registered for completeness / future redirect mode.)
+#
+# Local dev: npx wrangler pages dev . --d1 DB=barnacle-bone-db   (http://localhost:8788)
+
+name = "barnacle-and-bone"
+compatibility_date = "2025-10-01"
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "DB"
+database_name = "barnacle-bone-db"
+
+database_id = "c329d778-4139-4bf1-83a0-96b3bca40f07"
+
+[vars]
+OWNER_EMAIL = "bbones.reservations@gmail.com"
+NOTIFY_EMAIL = "bbones.reservations@gmail.com"
+RESTAURANT_TZ = "America/New_York"
+DEFAULT_TABLES_PER_SLOT = "6"
+# Must be an address on a domain verified in Resend. onboarding@resend.dev
+# can only deliver to the Resend account owner's own email.
+RESEND_FROM = "Barnacle & Bone <onboarding@resend.dev>"

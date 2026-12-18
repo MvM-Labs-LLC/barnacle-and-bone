@@ -1,21 +1,40 @@
 /* ==========================================================================
    Barnacle & Bone — Shared Showcase State Store (localStorage + Defaults)
-   Powers live Menu 86'd toggles, Operating Hours, Sample Week Reservations,
-   and Loyalty Program (1 pt/$1 · 2x Tue & Wed · 50 pts = $5 credit)
+   Powers live Menu editor + 86'd toggles, Operating Hours, Sample Week
+   Reservations fallback, and Loyalty (1 pt/$1 · 2x Tue & Wed · 50 pts = $5)
    ========================================================================== */
 (function () {
   const STORAGE_KEY = 'barnacle_bone_state_v2';
+  const OWNER_EMAIL = 'bbones.reservations@gmail.com';
 
-  window.BARNACLE_CONFIG = {
+  window.BARNACLE_CONFIG = Object.assign({
     BRAND_NAME: 'Barnacle & Bone',
     SLOGAN: 'Where the dock meets the menu.',
-    RESERVATIONS_EMAIL: 'bbones.reservations@gmail.com',
-    // Set your Google OAuth 2.0 Web Client ID to enable live Google Sign-In
-    GOOGLE_CLIENT_ID: ''
-  };
+    RESERVATIONS_EMAIL: OWNER_EMAIL,
+    OWNER_EMAIL: OWNER_EMAIL,
+    // Fallback only. Production value comes from GET /api/config (env.GOOGLE_CLIENT_ID).
+    GOOGLE_CLIENT_ID: '',
+
+    // Optional: also pull the Google People API profile after sign-in
+    // (requires People API enabled on the Google Cloud project).
+    ENABLE_PEOPLE_API: false
+  }, window.BARNACLE_CONFIG || {});
+
+  const MENU_CATEGORIES = [
+    { id: 'raw-bar', label: 'Raw Bar' },
+    { id: 'starters', label: 'Dockside Starters' },
+    { id: 'steam-pots', label: 'Steam Pots & Boils' },
+    { id: 'mains', label: 'Off-the-Boat Mains' },
+    { id: 'handhelds', label: 'Handhelds & Baskets' },
+    { id: 'sides', label: 'Sides' },
+    { id: 'drinks', label: 'Drinks & Buckets' }
+  ];
+  const CATEGORY_IDS = MENU_CATEGORIES.map((c) => c.id);
+  const SLOT_TIMES = ['11:30 AM', '12:30 PM', '1:30 PM', '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM'];
+
 
   const DEFAULT_MENU = [
-    // Raw Bar (budget-friendly casual dockside)
+    // Raw Bar
     { id: 'rb-oysters-half', category: 'raw-bar', name: 'Half-Dozen Harbor Oysters', price: 13, desc: 'Cold-water Wellfleet & Blue Point oysters on crushed ice with shallot mignonette & lemon.', tags: ['GF', 'RAW', 'BOAT'], available: true },
     { id: 'rb-oysters-full', category: 'raw-bar', name: 'Full Dozen Harbor Oysters', price: 24, desc: 'Twelve freshly shucked oysters with dockside cocktail sauce, horseradish & saltines.', tags: ['GF', 'RAW', 'BOAT'], available: true },
     { id: 'rb-clams', category: 'raw-bar', name: 'Littleneck Clams (Half-Dozen)', price: 10, desc: 'Sweet local littlenecks cracked to order with charred lemon and cocktail.', tags: ['GF', 'RAW'], available: true },
@@ -29,6 +48,7 @@
 
     // Steam Pots & Boils
     { id: 'sp-classic-boil', category: 'steam-pots', name: 'The Pier 14 Classic Boil', price: 22, desc: 'Half-pound jumbo shrimp, littleneck clams, sweet corn, red potatoes, andouille & Old Bay broth.', tags: ['GF', 'BOAT'], available: true },
+
     { id: 'sp-crab-pot', category: 'steam-pots', name: 'Snow Crab & Corn Steam Pot', price: 24, desc: 'Sweet snow crab cluster steamed over seaweed with red-skin potatoes & drawn lemon butter.', tags: ['GF'], available: true },
     { id: 'sp-lobster-bake', category: 'steam-pots', name: 'Single 1.25 lb Harbor Lobster', price: 26, desc: 'Live-tank hard-shell lobster steamed with mussels, sweet corn & clarified butter.', tags: ['GF', 'BOAT'], available: true },
     { id: 'sp-bucket-two', category: 'steam-pots', name: 'Dockside Boil Bucket for Two', price: 42, desc: 'Full pound shrimp, snow crab cluster, mussels, clams, corn, potatoes & cornbread.', tags: ['BOAT'], available: true },
@@ -46,6 +66,7 @@
     { id: 'hh-poboy', category: 'handhelds', name: 'Crispy Shrimp Po\'Boy', price: 15, desc: 'Cornmeal-fried shrimp, shredded lettuce, tomato, dill pickles & remoulade on French bread.', tags: [], available: true },
     { id: 'hh-burger', category: 'handhelds', name: 'Dockhand Smash Burger', price: 12, desc: 'Double seared chuck patties, sharp cheddar, shaved onion, pickles & dock sauce.', tags: [], available: true },
 
+
     // Sides
     { id: 'sd-fries', category: 'sides', name: 'Old Bay Boardwalk Fries', price: 5, desc: 'Hand-cut skin-on fries with sea salt, Old Bay & malt vinegar aioli.', tags: [], available: true },
     { id: 'sd-corn', category: 'sides', name: 'Charred Sweet Corn', price: 4, desc: 'Wood-grilled cob brushed with chili-lime butter and flaky sea salt.', tags: ['GF'], available: true },
@@ -61,6 +82,7 @@
   ];
 
   const DEFAULT_HOURS = [
+
     { day: 'Monday', open: '11:30 AM', close: '9:00 PM', isOpen: true, note: 'Raw Bar Happy Hour 3–5 PM' },
     { day: 'Tuesday', open: '11:30 AM', close: '9:00 PM', isOpen: true, note: '2x Double Loyalty Points All Day' },
     { day: 'Wednesday', open: '11:30 AM', close: '9:00 PM', isOpen: true, note: '2x Double Loyalty Points All Day' },
@@ -70,35 +92,6 @@
     { day: 'Sunday', open: '11:00 AM', close: '8:30 PM', isOpen: true, note: 'Family Boil Buckets Special' }
   ];
 
-  // Build hardcoded sample week of 7 upcoming days with time slots
-  function buildSampleWeek() {
-    const slotsTemplate = ['11:30 AM', '12:30 PM', '1:30 PM', '5:00 PM', '6:00 PM', '7:00 PM', '8:00 PM'];
-    const week = [];
-    const now = new Date();
-    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    const shortDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
-    for (let i = 0; i < 7; i++) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
-      const iso = d.toISOString().split('T')[0];
-      const dow = d.getDay();
-      const isDoubleDay = dow === 2 || dow === 3; // Tuesday (2) or Wednesday (3)
-      week.push({
-        iso,
-        dayName: dayNames[dow],
-        shortDay: shortDays[dow],
-        label: `${months[d.getMonth()]} ${d.getDate()}`,
-        isDoubleDay,
-        slots: slotsTemplate.map((time, idx) => ({
-          time,
-          seatsLeft: ((i + idx) % 4 === 0) ? 2 : ((i + idx) % 3 === 0 ? 4 : 6)
-        }))
-      });
-    }
-    return week;
-  }
-
   const DEFAULT_EARNERS = [
     { id: 'u-1', name: 'Capt. Hannah Cole', email: 'hannah.cole@example.com', points: 340, visits: 11, spent: 265 },
     { id: 'u-2', name: 'Marcus Delgado', email: 'marcus.d@example.com', points: 275, visits: 9, spent: 210 },
@@ -106,58 +99,63 @@
     { id: 'u-4', name: 'Alex Rivera (Demo)', email: 'alex.rivera@example.com', points: 135, visits: 5, spent: 105 },
     { id: 'u-5', name: 'Tessa Lindholm', email: 'tessa.l@example.com', points: 95, visits: 3, spent: 75 },
     { id: 'u-6', name: 'Owen Gallagher', email: 'owen.g@example.com', points: 60, visits: 2, spent: 48 }
+
   ];
+
+  function clone(value) {
+    return JSON.parse(JSON.stringify(value));
+  }
+
+  // Local-date ISO (toISOString() shifts to UTC and can return the wrong day)
+  function toLocalIso(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  // Offline/demo sample week (live mode replaces this with GET /api/slots)
+  function buildSampleWeek() {
+    const week = [];
+    const now = new Date();
+    const dayNames = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    const shortDays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      const dow = d.getDay();
+      week.push({
+        iso: toLocalIso(d),
+        dayName: dayNames[dow],
+        shortDay: shortDays[dow],
+        label: `${months[d.getMonth()]} ${d.getDate()}`,
+        isDoubleDay: dow === 2 || dow === 3,
+        slots: SLOT_TIMES.map((time, idx) => ({
+          time,
+          seatsLeft: ((i + idx) % 4 === 0) ? 2 : ((i + idx) % 3 === 0 ? 4 : 6)
+        }))
+
+      });
+    }
+    return week;
+  }
 
   function getDefaultAppointments() {
     const week = buildSampleWeek();
     return [
       {
-        code: 'BB-4108',
-        name: 'Alex Rivera',
-        email: 'alex.rivera@example.com',
-        phone: '(508) 555-0192',
-        date: week[1].iso,
-        dayName: week[1].dayName,
-        time: '6:00 PM',
-        guests: '4 Guests',
-        seating: 'Dockside Pilings Deck (Open Air)',
-        notes: 'Celebrating dockside — hoping for sunset view!',
-        status: 'Confirmed'
+        code: 'BB-4108', name: 'Alex Rivera', email: 'alex.rivera@example.com', phone: '(508) 555-0192',
+        date: week[1].iso, dayName: week[1].dayName, time: '6:00 PM', guests: '4 Guests',
+        seating: 'Dockside Pilings Deck (Open Air)', notes: 'Celebrating dockside — hoping for sunset view!',
+        status: 'Confirmed', source: 'demo'
       },
       {
-        code: 'BB-4192',
-        name: 'Alex Rivera',
-        email: 'alex.rivera@example.com',
-        phone: '(508) 555-0192',
-        date: week[4].iso,
-        dayName: week[4].dayName,
-        time: '12:30 PM',
-        guests: '2 Guests',
-        seating: 'Zinc Raw Bar Counter',
-        notes: 'Stopping by for oysters & clam chowder',
-        status: 'Confirmed'
+        code: 'BB-4192', name: 'Alex Rivera', email: 'alex.rivera@example.com', phone: '(508) 555-0192',
+
+        date: week[4].iso, dayName: week[4].dayName, time: '12:30 PM', guests: '2 Guests',
+        seating: 'Zinc Raw Bar Counter', notes: 'Stopping by for oysters & clam chowder',
+        status: 'Confirmed', source: 'demo'
       }
     ];
-  }
-
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.menu) && Array.isArray(parsed.hours)) {
-          return parsed;
-        }
-      }
-    } catch {}
-    const fresh = {
-      menu: DEFAULT_MENU,
-      hours: DEFAULT_HOURS,
-      earners: DEFAULT_EARNERS,
-      appointments: getDefaultAppointments()
-    };
-    saveState(fresh);
-    return fresh;
   }
 
   function saveState(state) {
@@ -166,8 +164,67 @@
     } catch {}
   }
 
-  // Exact Loyalty Math:
-  // 1 point per $1 spent | 2x Double Points on Tuesday (2) & Wednesday (3) | 50 points = $5 credit
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.menu) && Array.isArray(parsed.hours)) {
+          if (!Array.isArray(parsed.earners)) parsed.earners = clone(DEFAULT_EARNERS);
+          if (!Array.isArray(parsed.appointments)) parsed.appointments = [];
+          return parsed;
+        }
+      }
+    } catch {}
+    const fresh = {
+      menu: clone(DEFAULT_MENU),
+      hours: clone(DEFAULT_HOURS),
+      earners: clone(DEFAULT_EARNERS),
+      appointments: getDefaultAppointments()
+    };
+    saveState(fresh);
+
+    return fresh;
+  }
+
+  function cleanText(value, max) {
+    return String(value == null ? '' : value).replace(/\s+/g, ' ').trim().slice(0, max);
+  }
+
+  // Validates a partial menu item; throws Error with a human-readable message.
+  function sanitizeMenuPatch(patch) {
+    const out = {};
+    if ('name' in patch) {
+      const name = cleanText(patch.name, 80);
+      if (!name) throw new Error('Item name is required.');
+      out.name = name;
+    }
+    if ('price' in patch) {
+
+      const rawPrice = String(patch.price == null ? '' : patch.price).trim();
+      const price = Math.round(Number(rawPrice) * 100) / 100;
+      if (!rawPrice || !Number.isFinite(price) || price < 0 || price > 999) {
+        throw new Error('Price must be a number between 0 and 999.');
+      }
+      out.price = price;
+    }
+    if ('desc' in patch) out.desc = cleanText(patch.desc, 240);
+    if ('category' in patch) {
+      if (!CATEGORY_IDS.includes(patch.category)) throw new Error('Pick a valid menu category.');
+      out.category = patch.category;
+    }
+    if ('available' in patch) out.available = !!patch.available;
+    return out;
+  }
+
+
+  function formatPrice(price) {
+    const n = Number(price) || 0;
+    return n % 1 === 0 ? String(n) : n.toFixed(2);
+  }
+
+  // Exact Loyalty Math: 1 pt per $1 | 2x Tue (2) & Wed (3) | 50 pts = $5 credit
   function calcLoyalty(points) {
     const pts = Math.max(0, Math.floor(Number(points) || 0));
     const creditBlocks = Math.floor(pts / 50);
@@ -178,9 +235,9 @@
     return { pts, creditBlocks, creditDollars, remainder, toNext, progressPct };
   }
 
+
   function calcPointsForSpend(dollars, isTueOrWed) {
-    const multiplier = isTueOrWed ? 2 : 1;
-    return Math.round(dollars * multiplier);
+    return Math.round(dollars * (isTueOrWed ? 2 : 1));
   }
 
   function isTodayDoublePoints() {
@@ -189,16 +246,22 @@
   }
 
   window.BarnacleStore = {
+    STORAGE_KEY,
+    MENU_CATEGORIES,
+    SLOT_TIMES,
     getState: loadState,
     saveState,
     getSampleWeek: buildSampleWeek,
+
     calcLoyalty,
     calcPointsForSpend,
     isTodayDoublePoints,
+    formatPrice,
+    toLocalIso,
 
     toggleMenuItem(id) {
       const state = loadState();
-      const item = state.menu.find(m => m.id === id);
+      const item = state.menu.find((m) => m.id === id);
       if (item) {
         item.available = !item.available;
         saveState(state);
@@ -206,16 +269,63 @@
       return state;
     },
 
+
     resetAllMenuAvailable() {
       const state = loadState();
-      state.menu.forEach(m => { m.available = true; });
+      state.menu.forEach((m) => { m.available = true; });
       saveState(state);
       return state;
     },
 
+    addMenuItem(input) {
+      const clean = sanitizeMenuPatch({
+        name: input.name,
+        price: input.price,
+        desc: input.desc != null ? input.desc : (input.description || ''),
+        category: input.category,
+        available: input.available !== false
+      });
+      const state = loadState();
+
+      const item = Object.assign({
+        id: 'custom-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        tags: []
+      }, clean);
+      state.menu.push(item);
+      saveState(state);
+      return item;
+    },
+
+    updateMenuItem(id, patch) {
+      const clean = sanitizeMenuPatch(patch || {});
+      const state = loadState();
+      const item = state.menu.find((m) => m.id === id);
+      if (!item) throw new Error('That menu item no longer exists.');
+      Object.assign(item, clean);
+      saveState(state);
+
+      return item;
+    },
+
+    deleteMenuItem(id) {
+      const state = loadState();
+      const before = state.menu.length;
+      state.menu = state.menu.filter((m) => m.id !== id);
+      saveState(state);
+      return state.menu.length < before;
+    },
+
+    resetDefaultMenu() {
+      const state = loadState();
+      state.menu = clone(DEFAULT_MENU);
+      saveState(state);
+      return state;
+
+    },
+
     updateDayHours(dayName, patch) {
       const state = loadState();
-      const row = state.hours.find(h => h.day === dayName);
+      const row = state.hours.find((h) => h.day === dayName);
       if (row) {
         Object.assign(row, patch);
         saveState(state);
@@ -227,13 +337,14 @@
       const state = loadState();
       state.appointments.unshift(appt);
       saveState(state);
+
       return state;
     },
 
     awardPoints(email, dollars, isTueOrWed) {
       const state = loadState();
       const earned = calcPointsForSpend(dollars, isTueOrWed);
-      let user = state.earners.find(e => e.email.toLowerCase() === email.toLowerCase());
+      let user = state.earners.find((e) => e.email.toLowerCase() === email.toLowerCase());
       if (!user) {
         user = { id: 'u-' + Date.now(), name: email.split('@')[0], email, points: 0, visits: 0, spent: 0 };
         state.earners.push(user);
@@ -243,6 +354,7 @@
       user.spent += dollars;
       state.earners.sort((a, b) => b.points - a.points);
       saveState(state);
+
       return { state, earned, user };
     }
   };

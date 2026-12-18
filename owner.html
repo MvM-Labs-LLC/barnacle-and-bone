@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Owner Dashboard — Barnacle & Bone | Live Showcase Admin</title>
-  <meta name="description" content="Google Auth Owner Dashboard for Barnacle & Bone: toggle menu availability (86'd), edit operating hours live, and inspect the Top Loyalty Earners leaderboard.">
+  <meta name="description" content="Owner Dashboard for Barnacle & Bone: edit the menu, mark items 86'd, adjust operating hours, view daily reservations, and inspect the Top Loyalty Earners leaderboard.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -14,8 +14,9 @@
 <body>
   <canvas id="ocean-canvas" aria-hidden="true"></canvas>
 
+
   <div class="site-shell">
-    
+
     <header class="site-header">
       <div class="header-inner">
         <a class="brand-mark" href="index.html" aria-label="Barnacle &amp; Bone Home">
@@ -30,6 +31,7 @@
             <span class="brand-name">Barnacle &amp; Bone</span>
             <span class="brand-sub">Pier 14 · Dockside Kitchen</span>
           </span>
+
         </a>
 
         <div class="tide-pill" aria-label="Loyalty &amp; Harbor status">
@@ -46,6 +48,7 @@
         <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
           <a href="index.html" class="">Home</a>
           <a href="menu.html" class="">Menu</a>
+
           <a href="contact.html" class="">Contact</a>
           <a href="reservations.html" class="nav-cta ">Reservations</a>
           <a href="owner.html" class="nav-owner-pill active">Owner</a>
@@ -59,24 +62,82 @@
           <div class="eyebrow">Pier 14 · Live Owner Controls</div>
           <h1>Owner Dashboard</h1>
           <p class="lead">
-            Sign in with Google Auth (or use one-click Demo Owner Sign-In) to toggle menu items Available / 86'd, adjust daily operating hours, and view Top Loyalty Earners. Changes reflect immediately on <a href="menu.html" style="color:var(--seafoam);text-decoration:underline;">Menu</a> and <a href="contact.html" style="color:var(--seafoam);text-decoration:underline;">Contact</a>.
+            Sign in with Google, your owner email and password, or one-click Demo Owner Sign-In to add, edit and delete menu items, mark dishes 86'd, adjust daily hours, review reservations, and view Top Loyalty Earners. Menu and hours changes appear on <a href="menu.html" style="color:var(--seafoam);text-decoration:underline;">Menu</a> and <a href="contact.html" style="color:var(--seafoam);text-decoration:underline;">Contact</a> straight away.
           </p>
         </div>
+
       </section>
 
       <section class="section-compact" style="padding-top:10px;">
         <div class="container">
           <!-- Owner Auth Gate -->
           <div class="panel" id="owner-auth-gate" style="max-width:560px;">
-            <div class="eyebrow">Google Auth Protected</div>
+            <div class="eyebrow">Protected Owner Area</div>
             <h2>Owner Sign-In</h2>
             <p class="muted" style="margin-top:0;margin-bottom:16px;font-size:0.93rem;">
               Authorized owner account: <strong style="color:var(--seafoam);">bbones.reservations@gmail.com</strong>
             </p>
+
             <div id="google-owner-btn"></div>
-            <button type="button" class="btn btn-primary" id="demo-owner-signin-btn">
+
+            <div class="auth-divider"><span>or sign in with email</span></div>
+
+
+            <form id="owner-login-form" class="auth-form" autocomplete="on">
+              <div class="field">
+                <label for="owner-login-email">Owner Email</label>
+                <input id="owner-login-email" name="email" type="email" required maxlength="254" autocomplete="username" placeholder="bbones.reservations@gmail.com">
+              </div>
+              <div class="field">
+                <label for="owner-login-password">Password</label>
+                <input id="owner-login-password" name="password" type="password" required maxlength="128" autocomplete="current-password">
+              </div>
+              <div class="auth-row">
+                <button type="submit" class="btn btn-primary">Sign In</button>
+                <button type="button" class="auth-link-btn" data-open-forgot>Forgot password?</button>
+              </div>
+            </form>
+
+            <details class="auth-details">
+
+              <summary>First-time owner setup</summary>
+              <form id="owner-setup-form" class="auth-form" autocomplete="off">
+                <p class="muted" style="margin:0;font-size:0.86rem;">One-time only. Needs the <code>OWNER_SETUP_TOKEN</code> secret set in Cloudflare Pages.</p>
+                <div class="field">
+                  <label for="owner-setup-name">Your Name</label>
+                  <input id="owner-setup-name" name="name" type="text" required maxlength="80" autocomplete="name" placeholder="Matt">
+                </div>
+                <div class="field">
+                  <label for="owner-setup-email">Owner Email</label>
+                  <input id="owner-setup-email" name="email" type="email" required readonly value="bbones.reservations@gmail.com" autocomplete="username">
+                </div>
+                <div class="field">
+                  <label for="owner-setup-password">New Password</label>
+                  <input id="owner-setup-password" name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password" data-pw-policy aria-describedby="owner-setup-password-rules">
+                  <ul class="pw-rules" id="owner-setup-password-rules" aria-live="polite"></ul>
+                </div>
+
+                <div class="field">
+                  <label for="owner-setup-confirm">Confirm Password</label>
+                  <input id="owner-setup-confirm" name="confirm" type="password" required maxlength="128" autocomplete="new-password">
+                </div>
+                <div class="field">
+                  <label for="owner-setup-token">Setup Token</label>
+                  <input id="owner-setup-token" name="setupToken" type="password" required maxlength="200" autocomplete="off">
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Create Owner Login</button>
+                </div>
+              </form>
+            </details>
+
+            <div class="auth-divider"><span>or</span></div>
+
+
+            <button type="button" class="btn btn-ghost" id="demo-owner-signin-btn">
               Demo Owner Sign-In (bbones.reservations@gmail.com)
             </button>
+            <p id="owner-auth-error" class="form-error" role="alert" hidden></p>
           </div>
 
           <!-- Owner Workspace (visible after sign-in) -->
@@ -89,42 +150,109 @@
               <div style="display:flex;gap:10px;flex-wrap:wrap;">
                 <a class="btn btn-ghost" href="menu.html" style="padding:10px 16px;">Preview Live Menu</a>
                 <a class="btn btn-ghost" href="contact.html" style="padding:10px 16px;">Preview Live Hours</a>
+
                 <button type="button" class="replay-intro-btn" id="owner-signout-btn">Sign Out</button>
               </div>
             </div>
 
             <div class="owner-tabs" role="tablist">
-              <button type="button" class="filter-pill is-active" data-owner-tab="menu">Menu Availability (86'd)</button>
-              <button type="button" class="filter-pill" data-owner-tab="hours">Operating Hours</button>
-              <button type="button" class="filter-pill" data-owner-tab="earners">Top Loyalty Earners</button>
+              <button type="button" class="filter-pill is-active" role="tab" aria-selected="true" data-owner-tab="menu">Menu Availability (86'd)</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-owner-tab="reservations">Daily Reservations</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-owner-tab="hours">Operating Hours</button>
+              <button type="button" class="filter-pill" role="tab" aria-selected="false" data-owner-tab="earners">Top Loyalty Earners</button>
             </div>
 
-            <!-- Tab 1: Menu Toggles -->
+            <!-- Tab 1: Menu Editor + 86 Board -->
             <div class="panel" data-owner-panel="menu">
-              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;">
                 <div>
-                  <h2 style="margin-bottom:4px;">Menu Availability Toggles</h2>
-                  <p class="muted" style="margin:0;font-size:0.9rem;">Click any item's status pill to mark it <strong>86'd Today</strong> or <strong>Available</strong> on the public Menu page.</p>
+                  <h2 style="margin-bottom:4px;">Menu Editor &amp; 86 Board</h2>
+
+                  <p class="muted" style="margin:0;font-size:0.9rem;">Click any item (or <strong>Edit</strong>) to change it inline — every field saves the moment you leave it. Toggle <strong>Available</strong> / <strong>86'd Today</strong> per item. No publish step.</p>
+                  <span class="owner-menu-count" id="owner-menu-count"></span>
                 </div>
-                <button type="button" class="filter-pill" id="owner-reset-menu-btn">Reset All Available</button>
+                <div class="owner-section-actions">
+                  <button type="button" class="filter-pill" id="owner-reset-menu-btn">Reset All Available</button>
+                  <button type="button" class="filter-pill owner-danger-btn" id="owner-reset-default-menu-btn">Reset Default Menu</button>
+                </div>
               </div>
-              <div id="owner-menu-list" style="display:grid;gap:10px;"></div>
+
+              <form id="owner-add-item-form" class="owner-add-form" autocomplete="off">
+                <div class="eyebrow" style="margin-bottom:10px;">Add New Item</div>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="new-item-name">Item Name</label>
+                    <input id="new-item-name" name="name" type="text" maxlength="80" required placeholder="Fried Ipswich Whole-Belly Clams">
+                  </div>
+
+                  <div class="field">
+                    <label for="new-item-price">Price ($)</label>
+                    <input id="new-item-price" name="price" type="number" min="0" max="999" step="0.01" required placeholder="16">
+                  </div>
+                  <div class="field">
+                    <label for="new-item-category">Category</label>
+                    <select id="new-item-category" name="category" required>
+                      <option value="raw-bar">Raw Bar</option>
+                      <option value="starters">Dockside Starters</option>
+                      <option value="steam-pots">Steam Pots &amp; Boils</option>
+                      <option value="mains" selected>Off-the-Boat Mains</option>
+                      <option value="handhelds">Handhelds &amp; Baskets</option>
+                      <option value="sides">Sides</option>
+                      <option value="drinks">Drinks &amp; Buckets</option>
+                    </select>
+                  </div>
+
+                  <div class="field">
+                    <label for="new-item-availability">Initial Availability</label>
+                    <select id="new-item-availability" name="availability">
+                      <option value="available" selected>AVAILABLE</option>
+                      <option value="86">86'D TODAY</option>
+                    </select>
+                  </div>
+                  <div class="field field-full">
+                    <label for="new-item-desc">Description</label>
+                    <textarea id="new-item-desc" name="desc" rows="2" maxlength="240" placeholder="Tender whole-belly clams, light cornmeal crust, tartar &amp; lemon."></textarea>
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button type="submit" class="btn btn-primary">Add to Menu</button>
+                </div>
+              </form>
+
+
+              <p id="owner-menu-msg" class="owner-flash" role="status" aria-live="polite"></p>
+              <div id="owner-menu-list" class="owner-menu-list"></div>
             </div>
 
-            <!-- Tab 2: Operating Hours -->
+            <!-- Tab 2: Daily Reservations (D1) -->
+            <div class="panel" data-owner-panel="reservations" style="display:none;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;">
+                <div>
+                  <h2 style="margin-bottom:4px;">Daily Reservations</h2>
+                  <p class="muted" style="margin:0;font-size:0.9rem;">Upcoming confirmed bookings from the live booking system, grouped by day.</p>
+                </div>
+                <button type="button" class="filter-pill" id="owner-res-refresh-btn">Refresh</button>
+              </div>
+              <p id="owner-res-status" class="muted owner-res-status" role="status" aria-live="polite"></p>
+              <div id="owner-reservations-list" class="owner-res-days"></div>
+
+            </div>
+
+            <!-- Tab 3: Operating Hours -->
             <div class="panel" data-owner-panel="hours" style="display:none;">
               <h2 style="margin-bottom:4px;">Operating Hours Control</h2>
               <p class="muted" style="margin:0 0 18px;font-size:0.9rem;">Toggle any day Open/Closed or edit open/close times — updates <a href="contact.html" style="color:var(--seafoam);text-decoration:underline;">Contact</a> live.</p>
               <div id="owner-hours-list" style="display:grid;gap:10px;"></div>
             </div>
 
-            <!-- Tab 3: Top Loyalty Earners -->
+            <!-- Tab 4: Top Loyalty Earners -->
             <div class="panel" data-owner-panel="earners" style="display:none;">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;">
                 <div>
                   <h2 style="margin-bottom:4px;">Top Loyalty Earners Leaderboard</h2>
                   <p class="muted" style="margin:0;font-size:0.9rem;">Rule: <strong>1 pt/$1</strong> · <strong>2x Tue &amp; Wed</strong> · <strong>50 pts = $5 credit</strong>.</p>
                 </div>
+
                 <button type="button" class="filter-pill" id="owner-bonus-demo-btn">+ Log $50 Tue/Wed Visit for Alex (+100 pts)</button>
               </div>
               <div id="owner-earners-list" style="display:grid;gap:10px;"></div>
@@ -134,11 +262,48 @@
       </section>
     </main>
 
-    
+    <!-- Forgot / Reset Password Dialog -->
+    <dialog id="auth-dialog" class="auth-dialog" data-auth-role="owner" aria-label="Owner password reset">
+      <form id="forgot-form" class="auth-form" autocomplete="on">
+        <h2>Reset Owner Password</h2>
+        <p class="muted" style="margin:0;font-size:0.9rem;">We'll email a single-use reset link (valid 30 minutes) to <strong style="color:var(--seafoam);">bbones.reservations@gmail.com</strong>.</p>
+        <div class="field">
+          <label for="forgot-email">Owner Email</label>
+
+          <input id="forgot-email" name="email" type="email" required maxlength="254" autocomplete="username" value="bbones.reservations@gmail.com">
+        </div>
+        <p id="forgot-status" class="auth-status" role="status" aria-live="polite"></p>
+        <div class="auth-row">
+          <button type="submit" class="btn btn-primary">Send Reset Link</button>
+          <button type="button" class="btn btn-ghost" data-close-dialog>Close</button>
+        </div>
+      </form>
+
+      <form id="reset-form" class="auth-form" autocomplete="off" hidden>
+        <h2>Choose a New Password</h2>
+        <div class="field">
+          <label for="reset-password">New Password</label>
+          <input id="reset-password" name="password" type="password" required minlength="10" maxlength="128" autocomplete="new-password" data-pw-policy aria-describedby="reset-password-rules">
+          <ul class="pw-rules" id="reset-password-rules" aria-live="polite"></ul>
+        </div>
+
+        <div class="field">
+          <label for="reset-confirm">Confirm New Password</label>
+          <input id="reset-confirm" name="confirm" type="password" required maxlength="128" autocomplete="new-password">
+        </div>
+        <p id="reset-status" class="auth-status" role="status" aria-live="polite"></p>
+        <div class="auth-row">
+          <button type="submit" class="btn btn-primary">Update Password</button>
+          <button type="button" class="btn btn-ghost" data-close-dialog>Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
     <footer class="site-footer">
       <div class="container">
         <div class="footer-grid">
           <div>
+
             <a class="brand-mark" href="index.html">
               <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <circle cx="20" cy="20" r="18.5" stroke="#6ee7d8" stroke-opacity="0.45" stroke-width="1.2"/>
@@ -155,6 +320,7 @@
             <p class="muted" style="margin:14px 0 0;max-width:38ch;font-size:0.92rem;">
               Budget-friendly casual dockside seafood straight off the Pier 14 day-boats. Earn 1 pt/$1 (2x Tue &amp; Wed · 50 pts = $5 credit).
             </p>
+
           </div>
 
           <div>
@@ -171,6 +337,7 @@
           <div>
             <h3 class="footer-heading">Pier 14 Dock Desk</h3>
             <ul class="footer-links">
+
               <li>412 Harborfront Way, Salt Harbor, MA</li>
               <li>(508) 555-0148</li>
               <li><a href="mailto:bbones.reservations@gmail.com">bbones.reservations@gmail.com</a></li>
@@ -183,11 +350,11 @@
           <span>&copy; 2026 Barnacle &amp; Bone · MvM Labs Showcase Template</span>
           <div style="display:flex;align-items:center;gap:14px;">
             <span>41°31'14"N · 70°40'08"W</span>
-            
           </div>
         </div>
       </div>
     </footer>
+
   </div>
 
   <script src="assets/js/store.js"></script>
