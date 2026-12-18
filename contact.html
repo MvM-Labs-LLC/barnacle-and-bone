@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Reservations — Barnacle & Bone | Pier 14</title>
+  <meta name="description" content="Book a dockside table, check transient boat-slip docking details on VHF Channel 68, view hours, or reach the Barnacle & Bone dock desk at bbones.reservations@gmail.com.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <canvas id="ocean-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-mark" href="index.html" aria-label="Barnacle &amp; Bone Home">
+          <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="20" cy="20" r="18.5" stroke="#6ee7d8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M9 21C13.5 14.5 22.5 13 31 19.5C22.5 26 13.5 25.5 9 21Z" stroke="#d9a45b" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M9 21L4.5 15.5M9 21L4.5 26.5" stroke="#6ee7d8" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M16 17.8V23.4M20.5 16.9V23.8M25 17.8V22.8" stroke="#f3ece1" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="27.2" cy="19.3" r="1.3" fill="#6ee7d8"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name">Barnacle &amp; Bone</span>
+            <span class="brand-sub">Pier 14 · Dockside Kitchen</span>
+          </span>
+        </a>
+
+        <div class="tide-pill" aria-label="Harbor dock status">
+          <span class="tide-dot" aria-hidden="true"></span>
+          <span>INCOMING TIDE · SLIPS 1–8 OPEN</span>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+          <a href="index.html" class="">Home</a>
+          <a href="menu.html" class="">Menu</a>
+          <a href="contact.html" class="active">Contact</a>
+          <a href="contact.html#reservations" class="nav-cta">Reservations</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="section-compact" style="padding-bottom:20px;">
+        <div class="container">
+          <div class="eyebrow">Pier 14 · Reservations &amp; Dock Desk</div>
+          <h1>Reserve a Table or Hail the Pier</h1>
+          <p class="lead">
+            Book your dockside table below, check transient boat-slip availability, or email our dock desk directly at <a href="mailto:bbones.reservations@gmail.com" style="color:var(--seafoam);text-decoration:underline;text-underline-offset:3px;">bbones.reservations@gmail.com</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section-compact" style="padding-top:12px;" id="reservations">
+        <div class="container">
+          <div class="contact-layout">
+            <!-- Left Column: Interactive Reservation Request Form + General Contact Form -->
+            <div style="display:grid;gap:28px;">
+              <div class="panel">
+                <div class="eyebrow">Table Reservations</div>
+                <h2>Book Your Dockside Table</h2>
+                <p class="muted" style="margin-top:0;margin-bottom:22px;font-size:0.94rem;">
+                  Instant on-screen confirmation for groups up to 12. For larger pier buyouts or private clambakes, email <strong>bbones.reservations@gmail.com</strong>.
+                </p>
+
+                <form id="reservation-form">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="res-name">Full Name</label>
+                      <input id="res-name" name="name" type="text" required placeholder="Capt. Morgan Reed">
+                    </div>
+                    <div class="field">
+                      <label for="res-email">Email Address</label>
+                      <input id="res-email" name="email" type="email" required placeholder="you@example.com">
+                    </div>
+                    <div class="field">
+                      <label for="res-phone">Mobile Phone</label>
+                      <input id="res-phone" name="phone" type="tel" required placeholder="(508) 555-0192">
+                    </div>
+                    <div class="field">
+                      <label for="res-guests">Party Size</label>
+                      <select id="res-guests" name="guests" required>
+                        <option value="2 Guests">2 Guests</option>
+                        <option value="3 Guests">3 Guests</option>
+                        <option value="4 Guests" selected>4 Guests</option>
+                        <option value="5 Guests">5 Guests</option>
+                        <option value="6 Guests">6 Guests</option>
+                        <option value="8 Guests">8 Guests</option>
+                        <option value="10+ Guests (Pier Table)">10+ Guests (Pier Table)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="res-date">Date</label>
+                      <input id="res-date" name="date" type="date" required>
+                    </div>
+                    <div class="field">
+                      <label for="res-time">Preferred Time</label>
+                      <select id="res-time" name="time" required>
+                        <option value="11:30 AM">11:30 AM (Lunch)</option>
+                        <option value="12:30 PM">12:30 PM (Lunch)</option>
+                        <option value="1:30 PM">1:30 PM (Lunch)</option>
+                        <option value="5:00 PM">5:00 PM (Early Sunset)</option>
+                        <option value="6:00 PM" selected>6:00 PM (Sunset Deck)</option>
+                        <option value="7:00 PM">7:00 PM (Dinner)</option>
+                        <option value="8:00 PM">8:00 PM (Dinner)</option>
+                        <option value="9:00 PM">9:00 PM (Late Raw Bar)</option>
+                      </select>
+                    </div>
+                    <div class="field field-full">
+                      <label for="res-seating">Seating Preference</label>
+                      <select id="res-seating" name="seating" required>
+                        <option value="Dockside Pilings Deck (Open Air)">Dockside Pilings Deck (Open Air)</option>
+                        <option value="Zinc Raw Bar Counter">Zinc Raw Bar Counter</option>
+                        <option value="Sheltered Boat-House (Indoor)">Sheltered Boat-House (Indoor)</option>
+                        <option value="First Available">First Available</option>
+                      </select>
+                    </div>
+                    <div class="field field-full">
+                      <label for="res-notes">Special Notes (Boat Arrival, Allergies, Celebration)</label>
+                      <textarea id="res-notes" name="notes" rows="3" placeholder="Arriving on 28ft center console, shellfish allergy at table, birthday..."></textarea>
+                    </div>
+                  </div>
+                  <div class="btn-row" style="margin-top:22px;">
+                    <button type="submit" class="btn btn-primary">Confirm Reservation Request</button>
+                  </div>
+                </form>
+
+                <div id="reservation-confirmation" class="confirmation-box" role="status" aria-live="polite"></div>
+              </div>
+
+              <!-- General Inquiries Contact Form -->
+              <div class="panel">
+                <div class="eyebrow">Direct Message</div>
+                <h3>General Inquiries &amp; Private Dock Events</h3>
+                <p class="muted" style="margin-top:0;margin-bottom:18px;font-size:0.92rem;">
+                  Questions about group boils, catering, or day-boat partnerships? Drop a line below or email <strong>bbones.reservations@gmail.com</strong>.
+                </p>
+                <form id="inquiry-form">
+                  <div class="form-grid">
+                    <div class="field">
+                      <label for="inq-name">Your Name</label>
+                      <input id="inq-name" name="inq_name" type="text" required placeholder="Alex Rivera">
+                    </div>
+                    <div class="field">
+                      <label for="inq-topic">Topic</label>
+                      <select id="inq-topic" name="inq_topic">
+                        <option value="Private Clambake / Event">Private Clambake / Event</option>
+                        <option value="Transient Boat Slip">Transient Boat Slip</option>
+                        <option value="Menu / Dietary Question">Menu / Dietary Question</option>
+                        <option value="General Inquiry">General Inquiry</option>
+                      </select>
+                    </div>
+                    <div class="field field-full">
+                      <label for="inq-msg">Message</label>
+                      <textarea id="inq-msg" name="inq_msg" rows="3" required placeholder="Tell us how we can help..."></textarea>
+                    </div>
+                  </div>
+                  <div class="btn-row" style="margin-top:18px;">
+                    <button type="submit" class="btn btn-ghost">Send Note to Dock Desk</button>
+                  </div>
+                </form>
+                <div id="inquiry-confirmation" class="confirmation-box" role="status" aria-live="polite"></div>
+              </div>
+            </div>
+
+            <!-- Right Column: Location, Hours, Boat Slip Info -->
+            <aside class="info-stack">
+              <div class="panel">
+                <div class="eyebrow">Find the Pier</div>
+                <h3>Location &amp; Direct Contact</h3>
+                <ul class="info-list">
+                  <li>
+                    <span class="info-label">Address</span>
+                    <span class="info-val">Pier 14, 412 Harborfront Way<br>Salt Harbor, MA 02645</span>
+                  </li>
+                  <li>
+                    <span class="info-label">Coordinates</span>
+                    <span class="info-val" style="font-family:var(--font-mono);font-size:0.86rem;">41°31'14"N · 70°40'08"W</span>
+                  </li>
+                  <li>
+                    <span class="info-label">Phone</span>
+                    <span class="info-val"><a href="tel:+15085550148">(508) 555-0148</a></span>
+                  </li>
+                  <li>
+                    <span class="info-label">Email</span>
+                    <span class="info-val"><a href="mailto:bbones.reservations@gmail.com">bbones.reservations@gmail.com</a></span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="panel">
+                <div class="eyebrow">Galley Hours</div>
+                <h3>When the Steamers Run</h3>
+                <ul class="info-list">
+                  <li><span class="info-label">Mon – Thu</span><span class="info-val">11:30 AM – 9:30 PM</span></li>
+                  <li><span class="info-label">Fri – Sat</span><span class="info-val">11:30 AM – 10:30 PM</span></li>
+                  <li><span class="info-label">Sunday</span><span class="info-val">11:00 AM – 9:00 PM</span></li>
+                  <li><span class="info-label">Raw Bar Happy</span><span class="info-val">Mon–Thu · 3:00 – 5:00 PM</span></li>
+                </ul>
+              </div>
+
+              <div class="panel" style="border-color:var(--border-brass);">
+                <div class="eyebrow">Boat-Up Mooring</div>
+                <h3>Transient Slips &amp; VHF Info</h3>
+                <p class="muted" style="margin-top:0;font-size:0.92rem;">
+                  Coming off the water? Pull right up to our north pilings. Our dockhand monitors VHF all day during galley hours.
+                </p>
+                <ul class="info-list">
+                  <li><span class="info-label">VHF Hail</span><span class="info-val" style="font-family:var(--font-mono);">Channel 68 ("Pier 14")</span></li>
+                  <li><span class="info-label">Slips</span><span class="info-val">8 Transient · Up to 36 ft LOA</span></li>
+                  <li><span class="info-label">Depth</span><span class="info-val">7 ft at Mean Low Water</span></li>
+                  <li><span class="info-label">Rate</span><span class="info-val">Free 2-hr Dine &amp; Dock</span></li>
+                </ul>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand-mark" href="index.html">
+              <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="20" cy="20" r="18.5" stroke="#6ee7d8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M9 21C13.5 14.5 22.5 13 31 19.5C22.5 26 13.5 25.5 9 21Z" stroke="#d9a45b" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M9 21L4.5 15.5M9 21L4.5 26.5" stroke="#6ee7d8" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M16 17.8V23.4M20.5 16.9V23.8M25 17.8V22.8" stroke="#f3ece1" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="27.2" cy="19.3" r="1.3" fill="#6ee7d8"/>
+</svg>
+              <span class="brand-text">
+                <span class="brand-name">Barnacle &amp; Bone</span>
+                <span class="brand-sub">Salt-Crusted · Tide-Fresh</span>
+              </span>
+            </a>
+            <p class="muted" style="margin:14px 0 0;max-width:38ch;font-size:0.92rem;">
+              Casual dockside seafood straight off the day-boats at Pier 14. Pull up by car or hail us on VHF Ch. 68 for a transient slip.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Navigate</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Pier Landing</a></li>
+              <li><a href="menu.html">Today's Full Menu</a></li>
+              <li><a href="contact.html#reservations">Book a Dockside Table</a></li>
+              <li><a href="contact.html">Hours, Slips &amp; Inquiries</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Pier 14 Dock Desk</h3>
+            <ul class="footer-links">
+              <li>412 Harborfront Way, Salt Harbor, MA</li>
+              <li>(508) 555-0148</li>
+              <li><a href="mailto:bbones.reservations@gmail.com">bbones.reservations@gmail.com</a></li>
+              <li>Mon–Thu 11:30–9:30 · Fri–Sat 11:30–10:30</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Barnacle &amp; Bone · MvM Labs Showcase Template</span>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span>41°31'14"N · 70°40'08"W</span>
+            
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/water-canvas.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

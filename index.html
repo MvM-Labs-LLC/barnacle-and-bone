@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barnacle & Bone — Casual Dockside Seafood at Pier 14</title>
+  <meta name="description" content="Salt-Crusted. Tide-Fresh. Straight Off the Pier. Casual dockside seafood restaurant showcase featuring an interactive deep-sea canvas, fresh daily catch menu, and pier reservations.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body class="intro-active">
+  <!-- Short Non-Skippable Fish Crossing Intro -->
+  <div id="fish-intro-overlay" aria-hidden="true">
+    <canvas id="fish-intro-canvas"></canvas>
+    <div class="intro-brand-reveal" id="intro-brand-reveal">
+      <div class="intro-brand-kicker">Pier 14 · Salt Harbor</div>
+      <div class="intro-brand-title">Barnacle &amp; Bone</div>
+    </div>
+  </div>
+
+  <!-- Interactive Deep-Sea Water Surface Background -->
+  <canvas id="ocean-canvas" aria-hidden="true"></canvas>
+
+  <div class="site-shell">
+    
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-mark" href="index.html" aria-label="Barnacle &amp; Bone Home">
+          <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="20" cy="20" r="18.5" stroke="#6ee7d8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M9 21C13.5 14.5 22.5 13 31 19.5C22.5 26 13.5 25.5 9 21Z" stroke="#d9a45b" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M9 21L4.5 15.5M9 21L4.5 26.5" stroke="#6ee7d8" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M16 17.8V23.4M20.5 16.9V23.8M25 17.8V22.8" stroke="#f3ece1" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="27.2" cy="19.3" r="1.3" fill="#6ee7d8"/>
+</svg>
+          <span class="brand-text">
+            <span class="brand-name">Barnacle &amp; Bone</span>
+            <span class="brand-sub">Pier 14 · Dockside Kitchen</span>
+          </span>
+        </a>
+
+        <div class="tide-pill" aria-label="Harbor dock status">
+          <span class="tide-dot" aria-hidden="true"></span>
+          <span>INCOMING TIDE · SLIPS 1–8 OPEN</span>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5H17M3 10H17M3 14.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+          <a href="index.html" class="active">Home</a>
+          <a href="menu.html" class="">Menu</a>
+          <a href="contact.html" class="">Contact</a>
+          <a href="contact.html#reservations" class="nav-cta">Reservations</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-grid">
+            <div>
+              <div class="eyebrow">Pier 14 · Salt Harbor · Open Daily</div>
+              <h1>Cold Water.<br>Hot Cast Iron.<br>Zero Pretense.</h1>
+              <p class="hero-slogan">Salt-Crusted. Tide-Fresh. Straight Off the Pier.</p>
+              <p class="lead">
+                Barnacle &amp; Bone is a working-harbor seafood shack built right over the pilings. Day-boats tie off at dawn, steam pots hit the cedar tables by noon, and every breeze carries brine and charred lemon.
+              </p>
+              <div class="btn-row">
+                <a class="btn btn-primary" href="menu.html">Explore Today's Menu</a>
+                <a class="btn btn-ghost" href="contact.html#reservations">Reserve a Dockside Table</a>
+              </div>
+              <div class="hero-hint">
+                <span class="tide-dot" aria-hidden="true"></span>
+                <span>Move or tap anywhere on the deep water to stir harbor ripples</span>
+              </div>
+            </div>
+
+            <!-- Live-Feel Harbor Boat Manifest -->
+            <aside class="manifest-card" aria-label="Today's Harbor Catch Manifest">
+              <div class="manifest-head">
+                <h2 class="manifest-title">Dawn Boat Manifest</h2>
+                <span class="manifest-date">PIER 14 · LIVE ICE</span>
+              </div>
+              <ul class="manifest-list">
+                <li class="manifest-item">
+                  <span class="manifest-time">04:40</span>
+                  <div class="manifest-catch">
+                    <strong>Atlantic Halibut &amp; Black Sea Bass</strong>
+                    <span>F/V North Star · Hook-and-line, 38 lbs landed</span>
+                  </div>
+                  <span class="manifest-tag">ON ICE</span>
+                </li>
+                <li class="manifest-item">
+                  <span class="manifest-time">05:15</span>
+                  <div class="manifest-catch">
+                    <strong>Cold-Water Jonah Crab &amp; Hard-Shell Lobster</strong>
+                    <span>Traps #12–19 · Outer Shoal string</span>
+                  </div>
+                  <span class="manifest-tag">LIVE TANK</span>
+                </li>
+                <li class="manifest-item">
+                  <span class="manifest-time">06:05</span>
+                  <div class="manifest-catch">
+                    <strong>Wellfleet &amp; Blue Point Oysters</strong>
+                    <span>Tide-washed dredge · Shucked to order</span>
+                  </div>
+                  <span class="manifest-tag">RAW BAR</span>
+                </li>
+                <li class="manifest-item">
+                  <span class="manifest-time">06:30</span>
+                  <div class="manifest-catch">
+                    <strong>Dry-Packed Day-Boat Sea Scallops</strong>
+                    <span>F/V Salt Wren · Sweet, never soaked</span>
+                  </div>
+                  <span class="manifest-tag">LIMITED</span>
+                </li>
+              </ul>
+            </aside>
+          </div>
+
+          <div class="metrics-strip">
+            <div class="metric-box">
+              <div class="metric-val">4 Boats</div>
+              <div class="metric-label">Local day-boats unloading directly at our north piling every morning</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">8 Slips</div>
+              <div class="metric-label">Complimentary 2-hour dine-and-dock transient slips · VHF Ch. 68</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-val">100% Dockside</div>
+              <div class="metric-label">Open-air cedar deck, raw bar counter, and sheltered boat-house tables</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Signature Plates -->
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow">Straight From the Steamers</div>
+          <h2>Three Plates That Built the Pier</h2>
+          <p class="lead">
+            No foam, no tweezers, no white tablecloths. Just cold shellfish on crushed ice, cast-iron sear marks, and drawn butter poured warm.
+          </p>
+
+          <div class="card-grid-3">
+            <article class="dish-card">
+              <div>
+                <div class="dish-card-top">
+                  <span class="dish-badge">Steam Pot Signature</span>
+                  <span class="dish-price">$38</span>
+                </div>
+                <h3>The Pier 14 Classic Boil</h3>
+                <p>Whole 1.25 lb harbor lobster, littleneck clams, sweet corn, red-skin potatoes, smoky andouille, and Old Bay seaweed broth dumped hot on butcher paper.</p>
+              </div>
+            </article>
+
+            <article class="dish-card">
+              <div>
+                <div class="dish-card-top">
+                  <span class="dish-badge">Off-the-Boat Main</span>
+                  <span class="dish-price">$34</span>
+                </div>
+                <h3>Whole Charred Black Sea Bass</h3>
+                <p>Wood-grilled whole on the bone with blistered lemon, sea-salt crust, shaved fennel, and herb-caper olive oil pulled straight from the hearth.</p>
+              </div>
+            </article>
+
+            <article class="dish-card">
+              <div>
+                <div class="dish-card-top">
+                  <span class="dish-badge">Handheld Icon</span>
+                  <span class="dish-price">$31</span>
+                </div>
+                <h3>Warm Buttered Maine Lobster Roll</h3>
+                <p>Quarter-pound of knuckle and claw meat poached gently in salted tarragon butter, tucked into a griddled split-top brioche bun with boardwalk fries.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="menu.html">See All 38 Menu Items &amp; Prices</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dockside Story & Atmosphere -->
+      <section class="section-compact">
+        <div class="container">
+          <div class="story-grid">
+            <div class="panel">
+              <div class="eyebrow">Our Harbor Philosophy</div>
+              <p class="story-quote">
+                "If a fish rode a highway before it hit our ice, we don't serve it. The whole point of eating on the dock is tasting the tide that brought it in."
+              </p>
+              <p class="muted" style="margin-bottom:24px;">
+                Barnacle &amp; Bone started as a corrugated-tin lobster shack with six picnic tables and a hand-painted tide chart. Today the deck is wider and the raw bar runs twelve feet long, but the rule hasn't budged: short menus anchored to the morning haul, cold cans in galvanized buckets, and sunset views right over the bowsprits.
+              </p>
+              <div class="story-meta">— Pier 14 Crew · Est. Salt Harbor</div>
+            </div>
+
+            <div class="atmosphere-list">
+              <div class="atmosphere-item">
+                <h3>The Raw Bar Counter</h3>
+                <p>Twelve zinc-topped stools facing the shucking well. Watch oysters cracked to order with pickled shallot mignonette and grated fresh horseradish.</p>
+              </div>
+              <div class="atmosphere-item">
+                <h3>Pilings Sunset Deck</h3>
+                <p>Weathered cedar picnic benches suspended right above the harbor water with string-lit bollards, sea breeze, and warm patio heaters after dusk.</p>
+              </div>
+              <div class="atmosphere-item">
+                <h3>Tie Up &amp; Dine</h3>
+                <p>Arriving by water? Eight transient slips hold vessels up to 36 ft LOA with 7 ft depth at mean low water. Hail Pier 14 on VHF Channel 68.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <a class="brand-mark" href="index.html">
+              <svg class="brand-emblem" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <circle cx="20" cy="20" r="18.5" stroke="#6ee7d8" stroke-opacity="0.45" stroke-width="1.2"/>
+  <path d="M9 21C13.5 14.5 22.5 13 31 19.5C22.5 26 13.5 25.5 9 21Z" stroke="#d9a45b" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M9 21L4.5 15.5M9 21L4.5 26.5" stroke="#6ee7d8" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M16 17.8V23.4M20.5 16.9V23.8M25 17.8V22.8" stroke="#f3ece1" stroke-width="1.3" stroke-linecap="round"/>
+  <circle cx="27.2" cy="19.3" r="1.3" fill="#6ee7d8"/>
+</svg>
+              <span class="brand-text">
+                <span class="brand-name">Barnacle &amp; Bone</span>
+                <span class="brand-sub">Salt-Crusted · Tide-Fresh</span>
+              </span>
+            </a>
+            <p class="muted" style="margin:14px 0 0;max-width:38ch;font-size:0.92rem;">
+              Casual dockside seafood straight off the day-boats at Pier 14. Pull up by car or hail us on VHF Ch. 68 for a transient slip.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Navigate</h3>
+            <ul class="footer-links">
+              <li><a href="index.html">Pier Landing</a></li>
+              <li><a href="menu.html">Today's Full Menu</a></li>
+              <li><a href="contact.html#reservations">Book a Dockside Table</a></li>
+              <li><a href="contact.html">Hours, Slips &amp; Inquiries</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-heading">Pier 14 Dock Desk</h3>
+            <ul class="footer-links">
+              <li>412 Harborfront Way, Salt Harbor, MA</li>
+              <li>(508) 555-0148</li>
+              <li><a href="mailto:bbones.reservations@gmail.com">bbones.reservations@gmail.com</a></li>
+              <li>Mon–Thu 11:30–9:30 · Fri–Sat 11:30–10:30</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 Barnacle &amp; Bone · MvM Labs Showcase Template</span>
+          <div style="display:flex;align-items:center;gap:14px;">
+            <span>41°31'14"N · 70°40'08"W</span>
+            <button type="button" class="replay-intro-btn" id="replay-intro-btn">Replay Fish Intro</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="assets/js/water-canvas.js"></script>
+  <script src="assets/js/fish-intro.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>
