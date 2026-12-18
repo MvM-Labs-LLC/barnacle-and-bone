@@ -1107,3 +1107,294 @@ h3 {
     width: 100%;
   }
 }
+
+
+/* ==========================================================================
+   V2 Additions: Loyalty Badges, Interactive Dockside Map, Calendar Picker,
+   Owner Dashboard Controls & 86'd Menu States
+   ========================================================================== */
+.nav-owner-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(11, 45, 77, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.75rem !important;
+  color: var(--seafoam) !important;
+}
+
+.nav-owner-pill:hover {
+  border-color: var(--seafoam);
+  background: rgba(17, 65, 107, 0.8);
+}
+
+/* 86'd / Sold-out Menu Card State */
+.menu-item.is-86d {
+  opacity: 0.48;
+  border-style: dashed;
+  border-color: rgba(232, 111, 81, 0.45);
+}
+
+.menu-item.is-86d .menu-item-name {
+  text-decoration: line-through;
+  color: var(--salt-mist);
+}
+
+.tag-86 {
+  background: rgba(232, 111, 81, 0.22);
+  color: #ffb4a1;
+  border-color: rgba(232, 111, 81, 0.55);
+  font-weight: 700;
+}
+
+/* Interactive Dockside Map (contact.html) */
+.dock-map-wrap {
+  background: linear-gradient(160deg, rgba(5, 24, 46, 0.92) 0%, rgba(2, 12, 24, 0.96) 100%);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-lg);
+  padding: 20px;
+  overflow: hidden;
+}
+
+.dock-map-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+}
+
+.map-pin {
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.map-pin:hover circle.pin-ring {
+  stroke-width: 3;
+  stroke: #f0c27b;
+}
+
+.map-detail-bar {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(11, 45, 77, 0.55);
+  border: 1px solid var(--border-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Sample Week Calendar & Slot Picker (reservations.html) */
+.week-strip {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin: 14px 0 18px;
+}
+
+.day-card-btn {
+  background: rgba(3, 13, 24, 0.72);
+  border: 1px solid var(--border-hairline);
+  border-radius: 12px;
+  padding: 10px 6px;
+  color: var(--driftwood);
+  cursor: pointer;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.2s ease;
+}
+
+.day-card-btn:hover {
+  border-color: var(--seafoam);
+}
+
+.day-card-btn.is-selected {
+  background: var(--brass);
+  border-color: var(--brass);
+  color: var(--abyss);
+}
+
+.day-card-btn .d-short {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.day-card-btn .d-date {
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+.day-card-btn .d-bonus {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(110, 231, 216, 0.18);
+  color: var(--seafoam);
+}
+
+.day-card-btn.is-selected .d-bonus {
+  background: rgba(3, 13, 24, 0.22);
+  color: var(--abyss);
+}
+
+.slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.slot-btn {
+  background: rgba(6, 28, 51, 0.75);
+  border: 1px solid var(--border-hairline);
+  border-radius: 10px;
+  padding: 10px 8px;
+  color: var(--driftwood);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  transition: all 0.18s ease;
+}
+
+.slot-btn span.slot-seats {
+  font-size: 0.66rem;
+  color: var(--seafoam);
+}
+
+.slot-btn:hover {
+  border-color: var(--seafoam);
+}
+
+.slot-btn.is-selected {
+  background: var(--seafoam);
+  border-color: var(--seafoam);
+  color: var(--abyss);
+  font-weight: 700;
+}
+
+.slot-btn.is-selected span.slot-seats {
+  color: var(--abyss);
+}
+
+/* Loyalty Meter & Google Auth Scaffold */
+.loyalty-meter {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(3, 13, 24, 0.85);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+  margin: 10px 0 8px;
+}
+
+.loyalty-meter-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--seafoam), var(--brass-bright));
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.google-scaffold-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: rgba(3, 13, 24, 0.65);
+  border: 1px dashed rgba(110, 231, 216, 0.32);
+  font-size: 0.82rem;
+  color: var(--salt-mist);
+  margin-bottom: 14px;
+}
+
+.google-scaffold-note code {
+  color: var(--seafoam);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+/* Owner Dashboard Tables & Toggle Switches */
+.owner-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px 0;
+}
+
+.owner-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(3, 13, 24, 0.62);
+  border: 1px solid var(--border-hairline);
+}
+
+.toggle-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.toggle-btn.is-on {
+  background: rgba(110, 231, 216, 0.16);
+  color: var(--seafoam);
+  border-color: rgba(110, 231, 216, 0.45);
+}
+
+.toggle-btn.is-off {
+  background: rgba(232, 111, 81, 0.18);
+  color: #ffb4a1;
+  border-color: rgba(232, 111, 81, 0.5);
+}
+
+.hours-edit-inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hours-edit-inputs input {
+  width: 105px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: rgba(6, 28, 51, 0.85);
+  border: 1px solid var(--border-hairline);
+  color: var(--driftwood);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.appt-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(3, 13, 24, 0.68);
+  border: 1px solid var(--border-hairline);
+  display: grid;
+  gap: 4px;
+}
+
+@media (max-width: 700px) {
+  .week-strip {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

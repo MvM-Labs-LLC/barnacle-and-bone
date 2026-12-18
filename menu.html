@@ -3,12 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Menu — Barnacle & Bone | Pier 14 Dockside Seafood</title>
-  <meta name="description" content="Full casual dockside seafood menu with pricing: Raw Bar, Dockside Starters, Steam Pots & Boils, Off-the-Boat Mains, Handhelds & Baskets, Sides, and Drinks & Buckets.">
+  <title>Menu — Barnacle & Bone | Budget-Friendly Dockside Seafood</title>
+  <meta name="description" content="Budget-friendly casual dockside seafood menu with live availability synced from the Owner Dashboard: Raw Bar, Starters, Steam Pots, Mains, Handhelds, Sides, and Drinks.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
+  
 </head>
 <body>
   <canvas id="ocean-canvas" aria-hidden="true"></canvas>
@@ -31,9 +32,9 @@
           </span>
         </a>
 
-        <div class="tide-pill" aria-label="Harbor dock status">
+        <div class="tide-pill" aria-label="Loyalty &amp; Harbor status">
           <span class="tide-dot" aria-hidden="true"></span>
-          <span>INCOMING TIDE · SLIPS 1–8 OPEN</span>
+          <span>TUE &amp; WED 2x POINTS · SLIPS 1–8 OPEN</span>
         </div>
 
         <button class="mobile-menu-btn" id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -46,18 +47,19 @@
           <a href="index.html" class="">Home</a>
           <a href="menu.html" class="active">Menu</a>
           <a href="contact.html" class="">Contact</a>
-          <a href="contact.html#reservations" class="nav-cta">Reservations</a>
+          <a href="reservations.html" class="nav-cta ">Reservations</a>
+          <a href="owner.html" class="nav-owner-pill ">Owner</a>
         </nav>
       </div>
     </header>
 
     <main>
-      <section class="section-compact" style="padding-bottom:24px;">
+      <section class="section-compact" style="padding-bottom:20px;">
         <div class="container">
-          <div class="eyebrow">Today's Catch Sheet</div>
-          <h1>Off the Boat &amp; On the Ice</h1>
+          <div class="eyebrow">Today's Live Catch Sheet</div>
+          <h1>Budget-Friendly Pier Menu</h1>
           <p class="lead">
-            Every shellfish platter, steam pot, and cast-iron fillet is priced straight from the morning landing. Filter by galley station below.
+            Casual dockside seafood priced for regulars, not tourists. Live availability syncs directly with the <a href="owner.html" style="color:var(--seafoam);text-decoration:underline;text-underline-offset:3px;">Owner Dashboard</a> — toggle any dish 86'd there and watch it update here.
           </p>
 
           <div class="menu-toolbar" role="tablist" aria-label="Menu categories">
@@ -72,276 +74,23 @@
           </div>
 
           <div class="menu-legend">
-            <span id="menu-visible-count">Showing 38 dockside selections</span>
-            <span>GF = Gluten-Free · RAW = Chilled Raw Bar · BOAT = Dawn Day-Boat Landing</span>
+            <span id="menu-visible-count">Loading dockside selections...</span>
+            <span>1 pt/$1 · 2x Tue &amp; Wed · 50 pts = $5 credit</span>
           </div>
         </div>
       </section>
 
       <section class="section-compact" style="padding-top:0;">
         <div class="container">
+          <div id="dynamic-menu-root"></div>
 
-          <!-- 1. Raw Bar -->
-          <div class="menu-category" data-menu-category="raw-bar">
-            <div class="menu-cat-header">
-              <h2>Raw Bar</h2>
-              <span class="menu-cat-note">Shucked to order · Crushed harbor ice</span>
-            </div>
-            <div class="menu-items-grid">
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Half-Dozen Harbor Oysters</span><span class="menu-item-price">$21</span></div>
-                <p class="menu-item-desc">Daily rotating Wellfleet &amp; Blue Point harvest with shallot mignonette, fresh horseradish, and charred lemon.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag">RAW</span><span class="tag tag-boat">BOAT</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Full Dozen Harbor Oysters</span><span class="menu-item-price">$39</span></div>
-                <p class="menu-item-desc">Twelve cold-water oysters on the half shell with house cocktail sauce, green apple mignonette, and saltines.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag">RAW</span><span class="tag tag-boat">BOAT</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Littleneck Clams (Half-Dozen)</span><span class="menu-item-price">$16</span></div>
-                <p class="menu-item-desc">Sweet local cherrystone &amp; littleneck clams shucked crisp with lemon wedges and spicy dockside cocktail.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag">RAW</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Chilled Jumbo Peel-&amp;-Eat Shrimp</span><span class="menu-item-price">$19</span></div>
-                <p class="menu-item-desc">Half-pound wild Gulf shrimp poached in bay leaf, celery seed, and citrus, served ice-cold with remoulade.</p>
-                <div class="menu-tags"><span class="tag">GF</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Cold-Water Jonah Crab Claws</span><span class="menu-item-price">$24</span></div>
-                <p class="menu-item-desc">Pre-cracked sweet Atlantic crab claws chilled over ice with mustard-dill dip and lemon.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag tag-boat">BOAT</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">The Barnacle Tower (2-Tier / 3-Tier)</span><span class="menu-item-price">$68 / $115</span></div>
-                <p class="menu-item-desc">Whole chilled lobster, dozen oysters, littleneck clams, Jonah crab claws, jumbo shrimp, and smoked trout dip.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag">RAW</span><span class="tag tag-boat">BOAT</span></div>
-              </article>
-            </div>
-          </div>
-
-          <!-- 2. Dockside Starters -->
-          <div class="menu-category" data-menu-category="starters">
-            <div class="menu-cat-header">
-              <h2>Dockside Starters</h2>
-              <span class="menu-cat-note">Shareable pier plates</span>
-            </div>
-            <div class="menu-items-grid">
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">New England Clam Chowder</span><span class="menu-item-price">$11</span></div>
-                <p class="menu-item-desc">Chopped quahogs, Yukon gold potatoes, smoky slab bacon, sweet cream, thyme, and house oyster crackers.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Smoked Bluefish Pâté</span><span class="menu-item-price">$14</span></div>
-                <p class="menu-item-desc">Alder-smoked local bluefish whipped with lemon zest, capers, and chives; served with charred sourdough &amp; pickles.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Crispy Rhode Island Calamari</span><span class="menu-item-price">$17</span></div>
-                <p class="menu-item-desc">Flash-fried tender squid rings &amp; tentacles tossed with hot cherry peppers, garlic butter, and roasted marinara.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Old Bay Crab Hushpuppies</span><span class="menu-item-price">$12</span></div>
-                <p class="menu-item-desc">Golden cornmeal fritters folded with sweet lump crab and scallion, served with honey-cayenne butter.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Chargrilled Oysters (Half-Dozen)</span><span class="menu-item-price">$22</span></div>
-                <p class="menu-item-desc">Blistered over hardwood coals with roasted garlic-herb butter, aged parmesan, and toasted breadcrumbs.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Steamed P.E.I. Mussels</span><span class="menu-item-price">$18</span></div>
-                <p class="menu-item-desc">One full pound steamed in hard apple cider, shallots, garlic, and parsley with thick grilled country bread.</p>
-              </article>
-            </div>
-          </div>
-
-          <!-- 3. Steam Pots & Boils -->
-          <div class="menu-category" data-menu-category="steam-pots">
-            <div class="menu-cat-header">
-              <h2>Steam Pots &amp; Boils</h2>
-              <span class="menu-cat-note">Poured hot · Bibs &amp; crackers included</span>
-            </div>
-            <div class="menu-items-grid">
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">The Pier 14 Classic Boil</span><span class="menu-item-price">$38</span></div>
-                <p class="menu-item-desc">1.25 lb harbor lobster, littleneck clams, sweet corn, red-skin potatoes, andouille sausage, and drawn butter.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag tag-boat">BOAT</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Low-Country Shrimp &amp; Andouille Pot</span><span class="menu-item-price">$32</span></div>
-                <p class="menu-item-desc">Pound of shell-on jumbo shrimp, smoky pork andouille, baby potatoes, sweet corn, and lemon-beer steam broth.</p>
-                <div class="menu-tags"><span class="tag">GF</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Twin 1.25 lb Harbor Lobsters</span><span class="menu-item-price">$54</span></div>
-                <p class="menu-item-desc">Two live-tank hard-shell lobsters steamed over rockweed with charred lemon, drawn butter, and vinegar slaw.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag tag-boat">BOAT</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Snow Crab Cluster &amp; Corn Steam</span><span class="menu-item-price">$42</span></div>
-                <p class="menu-item-desc">Pound and a half of sweet snow crab legs steamed with garlic-bay seasoning, charred corn, and herb butter.</p>
-                <div class="menu-tags"><span class="tag">GF</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Captain's Table Bucket for Two</span><span class="menu-item-price">$79</span></div>
-                <p class="menu-item-desc">Two lobsters, pound of mussels, pound of shrimp, snow crab cluster, clams, corn, potatoes, and jalapeño cornbread.</p>
-                <div class="menu-tags"><span class="tag tag-boat">BOAT</span></div>
-              </article>
-            </div>
-          </div>
-
-          <!-- 4. Off-the-Boat Mains -->
-          <div class="menu-category" data-menu-category="mains">
-            <div class="menu-cat-header">
-              <h2>Off-the-Boat Mains</h2>
-              <span class="menu-cat-note">Cast iron &amp; hardwood grill</span>
-            </div>
-            <div class="menu-items-grid">
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Pan-Roasted Atlantic Halibut</span><span class="menu-item-price">$36</span></div>
-                <p class="menu-item-desc">Thick hook-and-line fillet over crushed fingerling potatoes, blistered heirloom tomatoes, and brown-butter capers.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag tag-boat">BOAT</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Whole Charred Black Sea Bass</span><span class="menu-item-price">$34</span></div>
-                <p class="menu-item-desc">Wood-grilled whole with sea-salt crust, shaved fennel, orange segments, charred lemon, and herb olive oil.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag tag-boat">BOAT</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Cast-Iron Day-Boat Sea Scallops</span><span class="menu-item-price">$35</span></div>
-                <p class="menu-item-desc">Caramelized dry-packed scallops over sweet corn purée, crispy pancetta, and chive oil.</p>
-                <div class="menu-tags"><span class="tag">GF</span><span class="tag tag-boat">BOAT</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Beer-Battered Haddock &amp; Chips</span><span class="menu-item-price">$25</span></div>
-                <p class="menu-item-desc">Crisp pilsner-battered North Atlantic haddock, boardwalk fries, malt vinegar, house tartar, and vinegar slaw.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Grilled Swordfish Steak</span><span class="menu-item-price">$33</span></div>
-                <p class="menu-item-desc">Thick-cut swordfish brushed with oregano-garlic oil, charred scallion salsa verde, and roasted baby potatoes.</p>
-                <div class="menu-tags"><span class="tag">GF</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Cedar-Planked Wild Salmon</span><span class="menu-item-price">$29</span></div>
-                <p class="menu-item-desc">Smoky maple-mustard glaze, grilled asparagus, lemon-dill crema, and warm farro pilaf.</p>
-              </article>
-            </div>
-          </div>
-
-          <!-- 5. Handhelds & Baskets -->
-          <div class="menu-category" data-menu-category="handhelds">
-            <div class="menu-cat-header">
-              <h2>Handhelds &amp; Baskets</h2>
-              <span class="menu-cat-note">Served with boardwalk fries &amp; slaw</span>
-            </div>
-            <div class="menu-items-grid">
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Warm Buttered Maine Lobster Roll</span><span class="menu-item-price">$31</span></div>
-                <p class="menu-item-desc">Quarter-pound knuckle &amp; claw meat poached in salted tarragon butter on a toasted split-top brioche roll.</p>
-                <div class="menu-tags"><span class="tag tag-boat">BOAT</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Chilled Celery-Mayo Lobster Roll</span><span class="menu-item-price">$30</span></div>
-                <p class="menu-item-desc">Sweet chilled lobster lightly dressed with lemon mayo, crisp celery leaf, and chives on buttered brioche.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Crispy Whole-Belly Clam Roll</span><span class="menu-item-price">$26</span></div>
-                <p class="menu-item-desc">Lightly dusted Ipswich whole-belly clams fried golden, piled high with house tartar sauce and lemon.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Blackened Mahi Pier Tacos (3)</span><span class="menu-item-price">$21</span></div>
-                <p class="menu-item-desc">Charred corn tortillas, spiced mahi-mahi, pickled red cabbage, charred pineapple salsa, and lime crema.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Fried Oyster Po'Boy</span><span class="menu-item-price">$23</span></div>
-                <p class="menu-item-desc">Cornmeal-crusted oysters, shredded lettuce, heirloom tomato, dill pickles, and spicy remoulade on crusty French roll.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Dockhand Double Smash Burger</span><span class="menu-item-price">$18</span></div>
-                <p class="menu-item-desc">For the landlubber at the table: two seared chuck patties, sharp cheddar, shaved onion, pickles, and dock sauce.</p>
-              </article>
-            </div>
-          </div>
-
-          <!-- 6. Sides -->
-          <div class="menu-category" data-menu-category="sides">
-            <div class="menu-cat-header">
-              <h2>Sides</h2>
-              <span class="menu-cat-note">Built for the table</span>
-            </div>
-            <div class="menu-items-grid">
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Old Bay Boardwalk Fries</span><span class="menu-item-price">$8</span></div>
-                <p class="menu-item-desc">Hand-cut skin-on fries tossed in sea salt and Old Bay with malt vinegar aioli.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Charred Sweet Corn</span><span class="menu-item-price">$7</span></div>
-                <p class="menu-item-desc">Wood-grilled local corn brushed with chili-lime butter and flaky Maldon salt.</p>
-                <div class="menu-tags"><span class="tag">GF</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Red-Skin Parsley Potatoes</span><span class="menu-item-price">$7</span></div>
-                <p class="menu-item-desc">Steamed baby red potatoes tossed in garlic butter and fresh flat-leaf parsley.</p>
-                <div class="menu-tags"><span class="tag">GF</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Harbor Vinegar Slaw</span><span class="menu-item-price">$6</span></div>
-                <p class="menu-item-desc">Crisp green &amp; purple cabbage with celery seed, apple cider vinegar, and black pepper.</p>
-                <div class="menu-tags"><span class="tag">GF</span></div>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Jalapeño Honey Cornbread</span><span class="menu-item-price">$8</span></div>
-                <p class="menu-item-desc">Cast-iron skillet wedge brushed warm with wildflower honey butter.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Drawn Butter &amp; Broth Trio</span><span class="menu-item-price">$5</span></div>
-                <p class="menu-item-desc">Warm clarified lemon butter, roasted garlic butter, and hot steamer clam broth.</p>
-                <div class="menu-tags"><span class="tag">GF</span></div>
-              </article>
-            </div>
-          </div>
-
-          <!-- 7. Drinks & Buckets -->
-          <div class="menu-category" data-menu-category="drinks">
-            <div class="menu-cat-header">
-              <h2>Drinks &amp; Buckets</h2>
-              <span class="menu-cat-note">Cold pours &amp; galvanized ice</span>
-            </div>
-            <div class="menu-items-grid">
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Pier 14 Dark &amp; Stormy</span><span class="menu-item-price">$13</span></div>
-                <p class="menu-item-desc">Blackstrap rum floated over spicy house ginger beer with fresh squeezed lime.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Sea-Salt Grapefruit Paloma</span><span class="menu-item-price">$13</span></div>
-                <p class="menu-item-desc">Blanco tequila, ruby grapefruit juice, lime, sparkling water, and smoked sea-salt rim.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Harbor Bloody Mary</span><span class="menu-item-price">$15</span></div>
-                <p class="menu-item-desc">Horseradish-spiked tomato mix, Old Bay rim, celery stalk, and a chilled jumbo shrimp garnish.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Bucket of 5 Cold Cans on Ice</span><span class="menu-item-price">$24</span></div>
-                <p class="menu-item-desc">Your mix of crisp coastal lagers, Narragansett tallboys, or local hard seltzers in crushed ice.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Local Draft Pints &amp; Coastal Wines</span><span class="menu-item-price">$8 / $12</span></div>
-                <p class="menu-item-desc">Rotating harbor pilsner, hazy IPA, crisp Muscadet, or chilled dry coastal rosé.</p>
-              </article>
-              <article class="menu-item">
-                <div class="menu-item-head"><span class="menu-item-name">Fresh-Squeezed Blueberry Lemonade</span><span class="menu-item-price">$6</span></div>
-                <p class="menu-item-desc">Zero-proof house lemonade muddled with wild Maine blueberries and fresh mint.</p>
-              </article>
-            </div>
-          </div>
-
-          <div class="panel" style="text-align:center;margin-top:20px;">
-            <div class="eyebrow" style="justify-content:center;">Hungry Yet?</div>
-            <h2 style="margin-bottom:10px;">Claim a Table Over the Water</h2>
-            <p class="muted" style="max-width:52ch;margin:0 auto 22px;">
-              Reserve a spot on the pilings deck, at the zinc raw bar, or inside the sheltered boat-house. Walk-ins are always welcome at the bar.
+          <div class="panel" style="text-align:center;margin-top:24px;">
+            <div class="eyebrow" style="justify-content:center;">Ready to Eat on the Pilings?</div>
+            <h2 style="margin-bottom:10px;">Book Your Table &amp; Stack Loyalty Points</h2>
+            <p class="muted" style="max-width:54ch;margin:0 auto 22px;">
+              Pick a date and time from our live weekly schedule on the Reservations page — and remember, Tuesday &amp; Wednesday earn Double Points!
             </p>
-            <a class="btn btn-primary" href="contact.html#reservations">Book a Dockside Reservation</a>
+            <a class="btn btn-primary" href="reservations.html">Go to Reservations Calendar</a>
           </div>
         </div>
       </section>
@@ -362,11 +111,11 @@
 </svg>
               <span class="brand-text">
                 <span class="brand-name">Barnacle &amp; Bone</span>
-                <span class="brand-sub">Salt-Crusted · Tide-Fresh</span>
+                <span class="brand-sub">Where the dock meets the menu</span>
               </span>
             </a>
             <p class="muted" style="margin:14px 0 0;max-width:38ch;font-size:0.92rem;">
-              Casual dockside seafood straight off the day-boats at Pier 14. Pull up by car or hail us on VHF Ch. 68 for a transient slip.
+              Budget-friendly casual dockside seafood straight off the Pier 14 day-boats. Earn 1 pt/$1 (2x Tue &amp; Wed · 50 pts = $5 credit).
             </p>
           </div>
 
@@ -374,9 +123,10 @@
             <h3 class="footer-heading">Navigate</h3>
             <ul class="footer-links">
               <li><a href="index.html">Pier Landing</a></li>
-              <li><a href="menu.html">Today's Full Menu</a></li>
-              <li><a href="contact.html#reservations">Book a Dockside Table</a></li>
-              <li><a href="contact.html">Hours, Slips &amp; Inquiries</a></li>
+              <li><a href="menu.html">Budget-Friendly Menu</a></li>
+              <li><a href="reservations.html">Reservations &amp; Loyalty Account</a></li>
+              <li><a href="contact.html">Dockside Map, Hours &amp; Contact</a></li>
+              <li><a href="owner.html">Owner Dashboard</a></li>
             </ul>
           </div>
 
@@ -386,7 +136,7 @@
               <li>412 Harborfront Way, Salt Harbor, MA</li>
               <li>(508) 555-0148</li>
               <li><a href="mailto:bbones.reservations@gmail.com">bbones.reservations@gmail.com</a></li>
-              <li>Mon–Thu 11:30–9:30 · Fri–Sat 11:30–10:30</li>
+              <li>VHF Channel 68 · 8 Transient Slips</li>
             </ul>
           </div>
         </div>
@@ -402,6 +152,7 @@
     </footer>
   </div>
 
+  <script src="assets/js/store.js"></script>
   <script src="assets/js/water-canvas.js"></script>
   <script src="assets/js/site.js"></script>
 </body>
